@@ -1,5 +1,6 @@
-from sqlalchemy.ext.asyncio import create_async_engine, async_sessionmaker
+from sqlalchemy.ext.asyncio import async_sessionmaker, create_async_engine
 from sqlalchemy.orm import DeclarativeBase
+
 from app.config import settings
 
 
@@ -14,3 +15,12 @@ SessionLocal = async_sessionmaker(engine, expire_on_commit=False)
 async def session():
     async with SessionLocal() as db:
         yield db
+
+
+from sqlalchemy import event
+
+if engine.dialect.name == "sqlite":
+
+    @event.listens_for(engine.sync_engine, "connect")
+    def enforce_keys(connection, _):
+        connection.execute("PRAGMA foreign_keys=ON")
