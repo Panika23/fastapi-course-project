@@ -12,6 +12,7 @@ from app import services as svc
 from app.config import settings
 from app.db import session
 from app.models import Attachment
+from app.repositories import paginate
 from app.schemas import Page
 
 router = APIRouter(prefix="/api/v1", tags=["Files"])
@@ -96,7 +97,7 @@ async def upload(
 async def listing(
     obj=Depends(svc.task), params=Depends(svc.pagination), db=Depends(session)
 ):
-    return await svc.paginate(
+    return await paginate(
         db,
         select(Attachment).where(Attachment.task_id == obj.id).order_by(Attachment.id),
         params,

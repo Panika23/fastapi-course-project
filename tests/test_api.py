@@ -85,3 +85,14 @@ def test_bad_files(board, name, size, status):
         ).status_code
         == status
     )
+
+
+def test_error_contract(client):
+    assert client.get("tasks").json()["error"]["code"] == "unauthorized"
+
+
+def test_cascade(board, tmp_path):
+    board.post("tasks/1/attachments", files={"file": ("a.txt", b"OK", "text/plain")})
+    assert board.delete("projects/1").status_code == 204
+    assert not list((tmp_path / "uploads").iterdir())
+    assert board.get("attachments/1").status_code == 404

@@ -1,9 +1,10 @@
 from fastapi import Depends, HTTPException, Query
-from sqlalchemy import func, select
+from sqlalchemy import select
 
 from app.auth import get_current_user
 from app.db import session
 from app.models import Project, Tag, Task
+from app.repositories import save
 from app.schemas import TaskInput
 
 
@@ -32,28 +33,6 @@ async def task(task_id: int, db=Depends(session), user=Depends(get_current_user)
 
 def pagination(page: int = Query(1, ge=1), size: int = Query(10, ge=1, le=100)):
     return page, size
-
-
-async def paginate(db, stmt, params):
-    page, size = params
-    total = await db.scalar(
-        select(func.count()).select_from(stmt.order_by(None).subquery())
-    )
-    rows = await db.scalars(stmt.limit(size).offset((page - 1) * size))
-    return dict(
-        items=rows.all(),
-        total=total,
-        page=page,
-        size=size,
-        pages=(total + size - 1) // size,
-    )
-
-
-async def save(db, obj):
-    db.add(obj)
-    await db.commit()
-    await db.refresh(obj)
-    return obj
 
 
 async def write_task(db, obj, data: TaskInput):
