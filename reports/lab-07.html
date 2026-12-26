@@ -1,0 +1,97 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><title>ЛР 7 · Тестирование FastAPI-приложения</title><style>body{font:17px/1.53 'Segoe UI',sans-serif;color:#142d40;margin:auto;max-width:900px;padding:4vw}header{min-height:75vh;break-after:page;display:flex;flex-direction:column;justify-content:space-around}h1{font-size:36px;line-height:1.16}h2{font-size:23px;margin-top:35px;border-top:2px solid #166763;padding-top:12px}a,b,small{color:#106762}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#eef4f7;padding:15px;font:14px/1.4 Consolas,monospace}img{width:100%}article,img,h2,h3{break-inside:avoid}h2,h3{break-after:avoid}small{font-weight:bold;letter-spacing:1px} @media print{body{font-size:11pt;padding:0}header{height:240mm}pre{font-size:9pt}h1{font-size:26pt}}</style>
+<header><p>Учебное заведение ______________________________________<br>Кафедра _________________________________________________</p>
+<div><small>ВЕБ-ПРОГРАММИРОВАНИЕ &nbsp; / &nbsp; ЛАБОРАТОРНАЯ РАБОТА № 7</small><h1>Тестирование FastAPI-приложения</h1>Система управления проектами и задачами</div>
+<p>Выполнил(а) _____________________________________________<br>Группа __________________________________________________<br>Преподаватель __________________________________________</p><p>Город ________________________ &nbsp; Год __________</p></header>
+<a href="https://github.com/Panika23/fastapi-course-project/tree/lab-07-tests">Ветка проекта · lab-07-tests</a><h2>Цель работы</h2>Проверить API в изолированном окружении.<h2>Ход работы</h2>Фикстура client создаёт SQLite в памяти и подменяет зависимость session. Временный каталог отделяет файлы каждого теста. owner и board подготавливают проект и задачу. Команда запуска — pytest -q.
+<h2>Результаты проверки</h2><img alt="Результаты локальной проверки" src="data:image/png;base64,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">
+<h2>Примеры запросов и ответов</h2>Запросы к данным выполнены с заголовком Authorization: Bearer &lt;access_token&gt;.<pre>GET /api/v1/users/me
+HTTP 200  {&quot;name&quot;:&quot;User&quot;,&quot;id&quot;:1,&quot;email&quot;:&quot;demo@example.org&quot;,&quot;role&quot;:&quot;user&quot;}</pre><pre>POST /api/v1/projects {&quot;name&quot;: &quot;Course&quot;}
+HTTP 201  {&quot;name&quot;:&quot;Course&quot;,&quot;description&quot;:null,&quot;id&quot;:1,&quot;owner_id&quot;:1}</pre><pre>POST /api/v1/projects/1/tasks {&quot;title&quot;: &quot;Test&quot;, &quot;tags&quot;: [&quot;api&quot;]}
+HTTP 201  {&quot;id&quot;:1,&quot;title&quot;:&quot;Test&quot;,&quot;description&quot;:null,&quot;status&quot;:&quot;todo&quot;,&quot;project_id&quot;:1,&quot;created_at&quot;:&quot;2026-12-26T21:45:13&quot;,&quot;tags&quot;:[{&quot;name&quot;:&quot;api&quot;}]}</pre><pre>GET /api/v1/tasks?tag=api
+HTTP 200  {&quot;items&quot;:[{&quot;id&quot;:1,&quot;title&quot;:&quot;Test&quot;,&quot;description&quot;:null,&quot;status&quot;:&quot;todo&quot;,&quot;project_id&quot;:1,&quot;created_at&quot;:&quot;2026-12-26T21:45:13&quot;,&quot;tags&quot;:[{&quot;name&quot;:&quot;api&quot;}]}],&quot;page&quot;:1,&quot;size&quot;:10,&quot;total&quot;:1,&quot;pages&quot;:1}</pre><h2>Основные фрагменты кода</h2><h3>tests/test_api.py</h3><pre>import pytest
+from conftest import sign_in
+
+
+def test_login_refresh_and_profile(client):
+    tokens = sign_in(client)
+    profile = client.get(&quot;users/me&quot;).json()
+    assert profile[&quot;id&quot;] == 1 and &quot;password_hash&quot; not in profile
+    assert client.put(&quot;users/me&quot;, json={&quot;name&quot;: &quot;Ann&quot;}).json()[&quot;name&quot;] == &quot;Ann&quot;
+    assert (
+        client.post(
+            &quot;auth/refresh&quot;, json={&quot;refresh_token&quot;: tokens[&quot;refresh_token&quot;]}
+        ).status_code
+        == 200
+    )
+    assert (
+        client.post(
+            &quot;auth/refresh&quot;, json={&quot;refresh_token&quot;: tokens[&quot;access_token&quot;]}
+        ).status_code
+        == 401
+    )
+
+
+def test_unauthorized(client):
+    assert client.get(&quot;tasks&quot;).status_code == 401
+
+
+def test_project(owner):
+    assert owner.get(&quot;projects&quot;).json()[&quot;total&quot;] == 1
+    assert owner.put(&quot;projects/1&quot;, json={&quot;name&quot;: &quot;New&quot;}).status_code == 200
+    assert owner.delete(&quot;projects/1&quot;).status_code == 204
+
+
+def test_forbidden(board):
+    sign_in(board, &quot;other@example.org&quot;)
+    assert board.get(&quot;tasks/1&quot;).status_code == 403
+    assert board.get(&quot;projects&quot;).json()[&quot;total&quot;] == 0
+
+
+def test_crud(board):
+    assert board.get(&quot;tasks/1&quot;).json()[&quot;title&quot;] == &quot;Test&quot;
+    assert (
+        board.put(&quot;tasks/1&quot;, json={&quot;title&quot;: &quot;A&quot;, &quot;status&quot;: &quot;done&quot;}).json()[&quot;status&quot;]
+        == &quot;done&quot;
+    )
+    assert board.delete(&quot;tasks/1&quot;).status_code == 204
+    assert board.get(&quot;tasks/1&quot;).status_code == 404
+
+
+def test_validation(owner):
+    assert owner.post(&quot;projects/1/tasks&quot;, json={&quot;title&quot;: &quot; &quot;}).status_code == 422
+    assert owner.get(&quot;tasks?size=0&quot;).status_code == 422
+
+
+def test_filter(board):
+    board.post(&quot;projects/1/tasks&quot;, json={&quot;title&quot;: &quot;A&quot;})
+    assert board.get(&quot;tasks?tag=api&amp;status=todo&amp;project_id=1&quot;).json()[&quot;total&quot;] == 1
+    page = board.get(&quot;tasks?sort_by=title&amp;size=1&amp;page=2&quot;).json()
+    assert page[&quot;pages&quot;] == 2 and page[&quot;items&quot;][0][&quot;title&quot;] == &quot;Test&quot;
+
+
+def test_comments(board):
+    assert board.post(&quot;tasks/1/comments&quot;, json={&quot;text&quot;: &quot;OK&quot;}).status_code == 201
+    assert board.get(&quot;tasks/1/comments&quot;).json()[&quot;items&quot;][0][&quot;text&quot;] == &quot;OK&quot;
+
+
+def test_file(board):
+    assert (
+        board.post(
+            &quot;tasks/1/attachments&quot;, files={&quot;file&quot;: (&quot;a.txt&quot;, b&quot;OK&quot;, &quot;text/plain&quot;)}
+        ).status_code
+        == 201
+    )
+    assert board.get(&quot;attachments/1&quot;).content == b&quot;OK&quot;
+    assert board.delete(&quot;attachments/1&quot;).status_code == 204
+
+
+@pytest.mark.parametrize(
+    &quot;name,size,status&quot;, [(&quot;a.exe&quot;, 1, 415), (&quot;a.txt&quot;, 5242881, 413)]
+)
+def test_bad_files(board, name, size, status):
+    assert (
+        board.post(
+            &quot;tasks/1/attachments&quot;, files={&quot;file&quot;: (name, b&quot;x&quot; * size, &quot;text/plain&quot;)}
+        ).status_code
+        == status
+    )</pre><h2>Вывод</h2>Проверены регистрация, вход, профиль, обновление токенов, проекты, задачи, комментарии, вложения, фильтры, ошибки 401, 403, 404 и 422.<h2>Контрольные вопросы</h2><article><b>Что такое автоматическое тестирование?</b><p>Выполнение сценариев с программной проверкой ожидаемого результата.</p></article><article><b>Что такое фикстуры?</b><p>Функции pytest, предоставляющие тестовые данные и управляющие очисткой.</p></article><article><b>Что такое интеграционные тесты?</b><p>Проверки совместной работы нескольких компонентов, например HTTP, ORM и БД.</p></article><article><b>Почему важно тестировать ошибки?</b><p>Иначе можно пропустить обход ограничений и неверные коды ответов.</p></article><article><b>Как тестировать защищённые маршруты?</b><p>Получить токен через вход, передать Bearer и повторить запрос без токена и с другой учётной записью.</p></article><article><b>Что такое покрытие тестами?</b><p>Доля исполненных тестами строк или ветвей кода. Число тестов само по себе её не определяет.</p></article></html>
