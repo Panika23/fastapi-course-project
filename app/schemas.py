@@ -6,6 +6,8 @@ class TaskInput(BaseModel):
     title: str = Field(min_length=1, max_length=150)
     description: str | None = None
 
+    status: str = "todo"
+
 
 class TaskRead(TaskInput):
     id: int

@@ -1,6 +1,6 @@
 from sqlalchemy import select
 from fastapi import FastAPI, Depends, HTTPException
-from app.db import Base, engine, session
+from app.db import session
 from app.models import Task
 from app.schemas import TaskInput, TaskRead
 
@@ -42,9 +42,3 @@ async def update(task_id: int, data: TaskInput, db=Depends(session)):
 async def delete(task_id: int, db=Depends(session)):
     await db.delete(await read(task_id, db))
     await db.commit()
-
-
-@app.on_event("startup")
-async def initialize():
-    async with engine.begin() as conn:
-        await conn.run_sync(Base.metadata.create_all)

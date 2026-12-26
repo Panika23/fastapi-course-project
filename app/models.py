@@ -7,3 +7,4 @@ class Task(Base):
     id: Mapped[int] = mapped_column(primary_key=True)
     title: Mapped[str]
     description: Mapped[str | None]
+    status: Mapped[str] = mapped_column(server_default="todo")
