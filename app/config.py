@@ -5,6 +5,7 @@ from pydantic_settings import BaseSettings
 
 
 class Settings(BaseSettings):
+    upload_dir: str = "uploads"
     app_secret_key: str = Field(
         default_factory=lambda: secrets.token_urlsafe(48), min_length=32
     )

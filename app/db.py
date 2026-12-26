@@ -1,3 +1,4 @@
+from sqlalchemy import event
 from sqlalchemy.ext.asyncio import async_sessionmaker, create_async_engine
 from sqlalchemy.orm import DeclarativeBase
 
@@ -16,8 +17,6 @@ async def session():
     async with SessionLocal() as db:
         yield db
 
-
-from sqlalchemy import event
 
 if engine.dialect.name == "sqlite":
 
