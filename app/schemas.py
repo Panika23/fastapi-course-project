@@ -1,7 +1,11 @@
-from pydantic import BaseModel,Field,ConfigDict
+from pydantic import BaseModel, Field, ConfigDict
+
+
 class TaskInput(BaseModel):
- model_config=ConfigDict(str_strip_whitespace=True,extra="forbid")
- title:str=Field(min_length=1,max_length=150)
- description:str|None=None
+    model_config = ConfigDict(str_strip_whitespace=True, extra="forbid")
+    title: str = Field(min_length=1, max_length=150)
+    description: str | None = None
+
+
 class TaskRead(TaskInput):
- id:int
+    id: int
