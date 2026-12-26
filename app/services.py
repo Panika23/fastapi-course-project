@@ -1,21 +1,15 @@
 from fastapi import Depends, HTTPException, Query
 from sqlalchemy import func, select
 
+from app.auth import get_current_user
 from app.db import session
-from app.models import Project, Tag, Task, User
+from app.models import Project, Tag, Task
 from app.schemas import TaskInput
 
 
-async def get_current_user(db=Depends(session)):
-    user = await db.get(User, 1)
-    if not user:
-        user = User(name="Demo", email="demo@example.org")
-        db.add(user)
-        await db.commit()
-    return user
-
-
 def visible(user):
+    if user.role in ("admin", "manager"):
+        return True
     return Project.owner_id == user.id
 
 
@@ -23,7 +17,7 @@ async def project(project_id: int, db=Depends(session), user=Depends(get_current
     obj = await db.get(Project, project_id)
     if not obj:
         raise HTTPException(404, "Project not found")
-    if obj.owner_id != user.id:
+    if obj.owner_id != user.id and user.role not in ("admin", "manager"):
         raise HTTPException(403, "Forbidden")
     return obj
 

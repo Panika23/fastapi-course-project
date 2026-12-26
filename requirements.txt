@@ -5,3 +5,6 @@ pydantic-settings
 aiosqlite
 greenlet
 alembic
+argon2-cffi
+email-validator
+PyJWT

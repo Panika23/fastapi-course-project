@@ -20,6 +20,8 @@ class Task(Base):
 
 
 class User(Base):
+    password_hash: Mapped[str | None]
+    role: Mapped[str] = mapped_column(server_default="user")
     __tablename__ = "users"
     id: Mapped[int] = mapped_column(primary_key=True)
     email: Mapped[str] = mapped_column(unique=True)
